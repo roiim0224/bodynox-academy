@@ -2896,3 +2896,68 @@ img.photo-slot--wide::after { content: none; }
   body.apply82 .appform textarea { overflow: visible !important; }
   body.apply82 .appform__set { page-break-inside: avoid; }
 }
+
+/* ---------- 접는 블록 (교육비 환급 기준) ----------
+   환급 계산은 아직 결제하지 않은 사람에게 먼저 읽힐 내용이 아니라 접어 둔다.
+   내용은 그대로 남아 있어 표시 의무에도 문제가 없다. */
+.disclosure {
+  margin-top: 32px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.disclosure__summary {
+  position: relative;
+  padding: 20px 52px 20px 24px;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+  cursor: pointer;
+  list-style: none;
+  transition: color .25s var(--ease);
+}
+.disclosure__summary::-webkit-details-marker { display: none; }
+.disclosure__summary:hover { color: var(--c-accent-dk); }
+.disclosure__summary::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -6px;
+  border-right: 1.5px solid var(--c-accent);
+  border-bottom: 1.5px solid var(--c-accent);
+  transform: rotate(45deg);
+  transition: transform .3s var(--ease);
+}
+.disclosure[open] .disclosure__summary::after { transform: rotate(-135deg); margin-top: -2px; }
+
+.disclosure__hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-text-weak);
+  letter-spacing: 0;
+}
+
+/* 펼친 내용 — 기존 표 · 콜아웃 간격을 블록 안에서 다시 잡는다 */
+.disclosure[open] .disclosure__summary {
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.disclosure > :not(summary) { margin-left: 24px; margin-right: 24px; }
+.disclosure > .table-title:first-of-type { margin-top: 22px; }
+.disclosure > :last-child { margin-bottom: 24px; }
+
+@media (max-width: 719px) {
+  .disclosure__summary { padding: 17px 44px 17px 18px; font-size: 14.5px; }
+  .disclosure > :not(summary) { margin-left: 18px; margin-right: 18px; }
+}
+
+@media print {
+  /* 인쇄할 때는 접힌 내용도 펼쳐 둔다 */
+  .disclosure > :not(summary) { display: block !important; }
+}
