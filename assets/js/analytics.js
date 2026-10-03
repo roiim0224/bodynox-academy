@@ -181,6 +181,7 @@
     ['.site-header', '헤더'],
     ['.hero__actions', '히어로'],
     ['.subhero__actions', '상단'],
+    ['.float-cta', '플로팅 버튼'],
     ['.cta-inline', '본문 중간 CTA'],
     ['.contact__actions', '문의 섹션'],
     ['#apply', '하단 신청 섹션'],
