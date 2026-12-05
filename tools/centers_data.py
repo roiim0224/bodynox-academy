@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-V = '100'
+V = '101'
 IG = 'https://www.instagram.com/bpm.bodynox'
 KAKAO = 'https://pf.kakao.com/_xexjbUT/chat'
 LINE_BANGKOK = 'https://lin.ee/ONPqSSP'
