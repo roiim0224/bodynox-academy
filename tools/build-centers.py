@@ -82,6 +82,9 @@ HEAD = '''<!DOCTYPE html>
 
   <!-- Google Analytics 4 -->
   <script src="./assets/js/analytics.js?v={V}"></script>
+  <script src="./assets/js/engagement.js?v={V}" defer></script>
+  <!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
+  <script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","zpbyu46lei");</script>
 </head>
 <body>
 
