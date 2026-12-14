@@ -89,6 +89,18 @@ HTML 을 고쳤으면 태그 짝과 JSON-LD 파싱을 확인한다. 과거에 �
 
 82 · 83기 모집 카드도 일정 미정이라 제거한 상태다.
 
+### 교육일정 시트 연동 (2026-12-14)
+
+홈 '기수별 교육 일정' 카드는 구글 시트 **BPM TTC Schedule**(대표 계정, 센터 담당자 편집)에서 **대표 승인**된 기수만 불러온다.
+- 시트: https://docs.google.com/spreadsheets/d/1qH-fcBgNHQ4hP_NgjVd44EKsEnwJ8jkYtkMTLuJmUIo/edit
+  탭 BPM HQ(=서울역) · 강북 · 서초 · Bangkok · Jakarta · workshop. 기수 하나가 열 하나, 맨 아래 '대표 승인' 체크(소유자만).
+- Apps Script(시트에 바인딩, 원본 `~/Desktop/작업폴더/전체 홈페이지/BPM 홈페이지/교육일정표.gs`) → 웹 앱 `doGet` 이 승인된 기수를 시작일 순 JSON으로 낸다.
+  주소는 `assets/js/schedule.js` 의 `ENDPOINT`. 스크립트를 고치면 **배포 관리 → 수정 → 새 버전**(주소 유지).
+- `schedule.js`: 응답이 7초 안팎 걸려 localStorage(`bpm_schedule_v1`)에 저장해 두고 먼저 보여 준다. 실패하면 index.html 에 직접 쓴 카드가 남는다(검색 로봇용).
+  상세 모집 페이지가 있는 기수는 `RECRUIT_PAGES`, 카드 사진은 `INTAKE_IMAGES` 에 번호를 추가한다. 해외 센터는 일정만(신청 버튼·정원·상태 없음).
+- 탭 이름을 바꾸면 `.gs` 의 `CENTERS[].tab` · `WORKSHOP_TAB` 도 바꿔야 한다(대표가 서울역→BPM HQ, 워크숍→workshop 으로 바꿈).
+- 신청자는 국내 3센터만 센터별 파일로 분리(`센터별신청자.gs`, 아직 설치 전). 해외는 신청을 받지 않는다.
+
 ### 연동
 
 ```

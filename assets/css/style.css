@@ -2961,3 +2961,20 @@ img.photo-slot--wide::after { content: none; }
   /* 인쇄할 때는 접힌 내용도 펼쳐 둔다 */
   .disclosure > :not(summary) { display: block !important; }
 }
+
+/* ---------- 기수 카드: 시트에서 불러온 모듈별 일정 (assets/js/schedule.js) ---------- */
+.intake__plan { margin: 4px 0 16px; border-radius: var(--radius-md, 10px); }
+.intake__plan .disclosure__summary { padding: 12px 40px 12px 14px; font-size: 14px; }
+.intake__plan-list { list-style: none; margin: 0; padding: 4px 14px 12px; }
+.intake__plan-list li {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 7px 0; border-top: 1px solid var(--c-line); font-size: 14px;
+}
+.intake__plan-list li:first-child { border-top: 0; }
+.intake__plan-label { color: var(--c-text-weak); }
+.intake__plan-date { color: var(--c-text); text-align: right; }
+.workshops { margin-top: 32px; }
+.workshops__list {
+  background: var(--c-surface); border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg); padding: 8px 20px;
+}
