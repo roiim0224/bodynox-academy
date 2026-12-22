@@ -98,15 +98,17 @@
 
   <section class="section">
     <div class="container">
-      <div class="legal reveal">
+      <div class="legal">
 
         <h2>1. 개인정보의 수집 항목 및 수집 방법</h2>
         <p>회사는 교육 신청 접수와 교육 진행을 위해 아래와 같은 개인정보를 수집합니다.</p>
         <ul>
-          <li><strong>필수 항목</strong> — 성명, 휴대폰 번호, 이메일 주소, 전공 및 경력 정보(전공 분야, 필라테스 경험, 보유 자격, 수료 후 계획), 희망 기수 및 과정</li>
+          <li><strong>필수 항목</strong> — 성명, 영문 성명(자격증 표기용), 휴대폰 번호, 이메일 주소, 국가, 희망 기수 및 과정</li>
           <li><strong>선택 항목</strong> — 문의 사항, 유입 경로</li>
-          <li><strong>결제 시</strong> — 결제 수단 정보(결제 대행사를 통해 처리되며 회사는 보관하지 않습니다)</li>
-          <li><strong>수집 방법</strong> — 홈페이지 참가신청서, 카카오톡 채널 상담, 전화 상담</li>
+          <li><strong>전공 및 경력 정보</strong>(전공 분야, 필라테스 경험, 보유 자격, 수료 후 계획) — 참가신청서(Google Forms)로 신청하는 경우 필수, 온라인 교육 신청 페이지에서는 선택</li>
+          <li><strong>교육 진행 중 생성되는 정보</strong> — 출결 및 이수 시간, 수강 상태, 교육비 납부 및 환불 내역, 수료 및 자격 발급 기록</li>
+          <li><strong>결제 시</strong> — 결제 수단 정보(결제 대행사를 통해 처리되며 회사는 카드번호를 보관하지 않습니다)</li>
+          <li><strong>수집 방법</strong> — 온라인 교육 신청 페이지(book.bodynox.com), 홈페이지 참가신청서, 카카오톡 채널 상담, 전화 상담</li>
         </ul>
         <p>
           또한 홈페이지 이용 과정에서 아래 정보가 <strong>자동으로 생성되어 수집</strong>될 수 있습니다.
@@ -140,6 +142,7 @@
         </p>
         <ul>
           <li><strong>신청 및 교육 정보</strong> — 교육 종료 후 1년</li>
+          <li><strong>수료 및 자격 발급 기록</strong>(성명, 영문 성명, 과정, 수료일, 자격 번호) — 자격 발급일부터 10년(자격 확인 및 재발급 목적)</li>
           <li><strong>[선택] 마케팅 수신 동의 정보</strong> — 동의 철회 시까지</li>
           <li><strong>[선택] 홈페이지 이용 분석 정보</strong> — 최대 14개월(Google Analytics 데이터 보관 설정 기준). 그 밖의 분석 도구는 각 서비스의 보관 정책을 따릅니다.</li>
           <li>계약 또는 청약철회 등에 관한 기록 — 5년(전자상거래법)</li>
@@ -246,6 +249,18 @@
                 <td data-label="수탁자">네이버(주)</td>
                 <td data-label="위탁 업무">검색 유입 및 방문 통계 분석</td>
               </tr>
+              <tr>
+                <td data-label="수탁자">Supabase Pte. Ltd.</td>
+                <td data-label="위탁 업무">교육 신청 · 교육생 정보의 저장 및 서버 운영</td>
+              </tr>
+              <tr>
+                <td data-label="수탁자">Cloudflare, Inc.</td>
+                <td data-label="위탁 업무">교육 신청 페이지와 관리자 페이지의 전송 및 보안</td>
+              </tr>
+              <tr>
+                <td data-label="수탁자">Microsoft Corporation</td>
+                <td data-label="위탁 업무">홈페이지 이용 흐름 분석(Clarity)</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -279,11 +294,44 @@
               <div><dt>보유 기간</dt><dd>서비스 제공자의 보관 정책에 따름</dd></div>
             </dl>
           </article>
+          <article class="xfer">
+            <h3 class="xfer__name">Supabase Pte. Ltd.</h3>
+            <dl class="legal__dl">
+              <div><dt>연락처</dt><dd>privacy@supabase.com</dd></div>
+              <div><dt>이전 국가</dt><dd>싱가포르, 미국(정보는 대한민국 서울에 있는 서버에 저장하며, 서비스 운영 · 지원 과정에서 국외에서 접근할 수 있음)</dd></div>
+              <div><dt>이전 항목</dt><dd>제1조의 교육 신청 정보와 교육 진행 중 생성되는 정보</dd></div>
+              <div><dt>이전 시기 · 방법</dt><dd>신청 및 교육 정보 등록 시점에 네트워크를 통해 전송</dd></div>
+              <div><dt>이용 목적</dt><dd>교육 신청 · 교육생 정보의 저장 및 서버 운영</dd></div>
+              <div><dt>보유 기간</dt><dd>제3조의 기간</dd></div>
+            </dl>
+          </article>
+          <article class="xfer">
+            <h3 class="xfer__name">Cloudflare, Inc.</h3>
+            <dl class="legal__dl">
+              <div><dt>연락처</dt><dd>dpo@cloudflare.com</dd></div>
+              <div><dt>이전 국가</dt><dd>미국 등 Cloudflare 서버가 있는 국가</dd></div>
+              <div><dt>이전 항목</dt><dd>접속 IP, 기기 · 브라우저 정보, 접속 기록</dd></div>
+              <div><dt>이전 시기 · 방법</dt><dd>온라인 교육 신청 페이지 이용 시점에 네트워크를 통해 전송</dd></div>
+              <div><dt>이용 목적</dt><dd>페이지 전송 및 보안</dd></div>
+              <div><dt>보유 기간</dt><dd>서비스 제공자의 보관 정책에 따름</dd></div>
+            </dl>
+          </article>
+          <article class="xfer">
+            <h3 class="xfer__name">Microsoft Corporation</h3>
+            <dl class="legal__dl">
+              <div><dt>연락처</dt><dd>privacy.microsoft.com</dd></div>
+              <div><dt>이전 국가</dt><dd>미국</dd></div>
+              <div><dt>이전 항목</dt><dd>쿠키 식별자, 접속 IP, 기기 · 브라우저 정보, 방문 · 클릭 · 스크롤 기록</dd></div>
+              <div><dt>이전 시기 · 방법</dt><dd>홈페이지 이용 시점에 네트워크를 통해 전송</dd></div>
+              <div><dt>이용 목적</dt><dd>홈페이지 이용 흐름 분석(Clarity)</dd></div>
+              <div><dt>보유 기간</dt><dd>서비스 제공자의 보관 정책에 따름</dd></div>
+            </dl>
+          </article>
         </div>
         <p class="legal__notice">
-          국외 이전을 거부하시더라도 교육 신청 · 상담 · 결제 등 주요 기능 이용에는 제한이 없습니다.
-          다만 참가신청서는 Google Forms 로 운영되므로, 이를 원하지 않으시면
-          카카오톡 채널 또는 전화로 신청하실 수 있습니다.
+          쿠키 수집을 차단하시더라도 교육 신청 · 상담 · 결제 등 주요 기능 이용에는 제한이 없습니다.
+          다만 온라인 교육 신청 페이지는 Supabase 와 Cloudflare 를, 참가신청서는 Google Forms 를 이용하므로,
+          이를 원하지 않으시면 온라인으로 신청하실 수 없으며 카카오톡 채널 또는 전화로 문의해 주시기 바랍니다.
         </p>
 
         <h2>8. 정보주체의 권리와 행사 방법</h2>
@@ -301,7 +349,8 @@
         <h2>10. 개인정보의 안전성 확보 조치</h2>
         <ul>
           <li>개인정보 취급 담당자의 최소화 및 교육</li>
-          <li>개인정보에 대한 접근 권한 관리</li>
+          <li>개인정보에 대한 접근 권한 관리 및 관리자 계정별 권한 구분</li>
+          <li>개인정보 전송 구간 암호화(HTTPS)</li>
           <li>개인정보가 포함된 문서 및 저장 매체의 잠금 보관</li>
         </ul>
 
@@ -322,9 +371,9 @@
         </p>
 
         <p class="legal__date">
-          공고일자 : 2026년 9월 25일<br />
-          시행일자 : 2026년 10월 2일<br />
-          <span class="td-empty">이전 방침 시행일 : 2026년 9월 23일</span>
+          공고일자 : 2026년 12월 23일<br />
+          시행일자 : 2026년 12월 30일<br />
+          <span class="td-empty">이전 방침 시행일 : 2026년 10월 2일</span>
         </p>
       </div>
     </div>
