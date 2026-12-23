@@ -38,13 +38,26 @@
     var p = it.start.split('-');
     var out = p[0] + '.' + p[1] + '.' + p[2];
     var last = it.schedule && it.schedule.length ? it.schedule[it.schedule.length - 1].date : '';
-    var m = String(last).match(/(\d{1,2})\s*월\s*(\d{1,2})/);
-    if (m) {
-      var mm = +m[1], sm = +p[1];
+    var md = lastDay(last);
+    if (md) {
+      var mm = md[0], sm = +p[1];
       var y = +p[0] + (mm < sm ? 1 : 0);
-      out += ' ~ ' + (y !== +p[0] ? y + '.' : '') + pad(mm) + '.' + pad(+m[2]);
+      out += ' ~ ' + (y !== +p[0] ? y + '.' : '') + pad(mm) + '.' + pad(md[1]);
     }
     return out;
+  }
+
+  // "5월 8, 9일" / "March 27,28" / "Mar 27" → [월, 마지막 날]
+  var MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  function lastDay(text) {
+    var t = String(text), mm = null, m = t.match(/(\d{1,2})\s*월/);
+    if (m) { mm = +m[1]; t = t.slice(m.index + m[0].length); }
+    else {
+      m = t.match(/([A-Za-z]{3})[A-Za-z]*\.?/);
+      if (m && MONTHS.indexOf(m[1].toLowerCase()) >= 0) { mm = MONTHS.indexOf(m[1].toLowerCase()) + 1; t = t.slice(m.index + m[0].length); }
+    }
+    var days = t.match(/\d{1,2}/g);
+    return mm && days ? [mm, +days[days.length - 1]] : null;
   }
 
   function cohortNo(title) {
