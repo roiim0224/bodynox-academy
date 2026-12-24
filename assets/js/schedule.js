@@ -14,7 +14,7 @@
   // 상세 모집 페이지가 있는 기수 (없으면 신청 페이지로 연결)
   var RECRUIT_PAGES = { 79: './recruit-79.html' };
   // 카드 사진이 있는 기수
-  var INTAKE_IMAGES = { 79: './assets/img/intake-79.jpg?v=103', 81: './assets/img/intake-81.jpg?v=105', 82: './assets/img/intake-82.jpg?v=105' };
+  var INTAKE_IMAGES = { 79: './assets/img/intake-79.jpg?v=103', 80: './assets/img/intake-80.jpg?v=106', 81: './assets/img/intake-81.jpg?v=105', 82: './assets/img/intake-82.jpg?v=105' };
 
   var FLAGS = { 'BPM HQ': 'kr', '강북': 'kr', '서초': 'kr', 'Bangkok': 'th', 'Jakarta': 'id' };
   var FLAG_LABEL = { kr: '대한민국', th: '태국', id: '인도네시아' };
