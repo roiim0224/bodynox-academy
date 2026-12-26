@@ -35,13 +35,13 @@
   />
 
   <link rel="canonical" href="https://bpm.bodynox.com/apply.html" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=103" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=104" />
   <link rel="icon" type="image/png" href="./assets/img/favicon.png" />
   <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png" />
 
   <!-- Google Analytics 4 -->
-  <script src="./assets/js/analytics.js?v=103"></script>
-  <script src="./assets/js/engagement.js?v=103" defer></script>
+  <script src="./assets/js/analytics.js?v=104"></script>
+  <script src="./assets/js/engagement.js?v=104" defer></script>
 
   <!-- 구조화 데이터 -->
   <script type="application/ld+json">
@@ -122,17 +122,17 @@
           <span class="step__num">STEP 01</span>
           <h2 class="step__title">신청서 작성</h2>
           <p class="step__desc">
-            아래 신청서를 작성해 제출해 주세요.
-            희망 기수와 연락처를 정확히 입력해 주시면 안내가 빠릅니다.
+            온라인 신청 페이지에서 기수를 고르고 신청서를 작성해 주세요.
+            연락처를 정확히 입력해 주시면 안내가 빠릅니다.
           </p>
-          <a class="step__link" href="#form">신청서로 이동<span aria-hidden="true">↓</span></a>
+          <a class="step__link" href="#form">신청하러 이동<span aria-hidden="true">↓</span></a>
         </li>
         <li class="step">
           <span class="step__num">STEP 02</span>
           <h2 class="step__title">첫 달 교육비 결제</h2>
           <p class="step__desc">
-            신청서 제출 후 아래 결제 버튼으로 <strong>첫 달 교육비</strong>를 결제합니다.
-            2개월차부터는 매월 결제 링크를 문자 · 카카오톡으로 보내드립니다.
+            신청서를 보내면 바로 <strong>첫 달 교육비</strong> 결제로 이어집니다.
+            2개월차부터는 <strong>나만의 신청 링크</strong>에서 매월 직접 결제합니다.
           </p>
           <a class="step__link" href="#payment">결제 안내로 이동<span aria-hidden="true">↓</span></a>
         </li>
@@ -153,8 +153,8 @@
           <span class="feebox__unit">/ 월 · 총 4,734,000원</span>
         </div>
         <ul class="feebox__list">
-          <li><strong>월 구독형</strong>입니다. 아래 결제 버튼은 <strong>첫 달 교육비</strong>이며 총액이 아닙니다.</li>
-          <li>2개월차부터는 <strong>매월 결제 링크를 문자 · 카카오톡으로 발송</strong>합니다. 자동 결제가 아닙니다.</li>
+          <li><strong>월 구독형</strong>입니다. 신청할 때 결제하는 금액은 <strong>첫 달 교육비</strong>이며 총액이 아닙니다.</li>
+          <li>2개월차부터는 <strong>개강일을 기준으로 30일마다</strong> 나만의 신청 링크에서 직접 결제합니다. 자동 결제가 아닙니다.</li>
         </ul>
       </div>
     </div>
@@ -167,62 +167,21 @@
         <p class="eyebrow">STEP 01</p>
         <h2 class="section__title">신청서 작성</h2>
         <p class="section__desc">
-          아래 <strong>등록 신청하기</strong> 버튼을 누르면 신청서가 열립니다.
-          작성 후 제출하시면 확인 메시지와 함께 결제 안내가 표시됩니다.
-          국내 3개 센터(서울역 · 강북 · 서초) 중 교육받으실 곳을 선택하실 수 있습니다.
+          아래 <strong>등록 신청하기</strong> 버튼을 누르면 온라인 신청 페이지로 이동합니다.
+          지금은 서울역센터에서 진행하는 79기를 신청하실 수 있습니다.
+          강북 · 서초센터 교육은 카카오톡으로 문의해 주세요.
         </p>
       </div>
 
-      <div class="form-launcher reveal" data-form-url="https://docs.google.com/forms/d/e/1FAIpQLSeOPVCgQhEqM9wEV6-THbeQvgtaMIqRTyVVUGshBLxMXCO36Q/viewform?embedded=true">
-
-        <!-- 접힌 상태 -->
-        <div class="form-launcher__idle" id="formIdle">
-          <span class="form-launcher__label">참가신청서</span>
+      <div class="form-launcher reveal">
+        <div class="form-launcher__idle">
+          <span class="form-launcher__label">79기 주말반 · 2027.02.13 개강</span>
           <p class="form-launcher__desc">
-            희망 기수 · 연락처 · 전공과 경력을 입력하는 신청서입니다.
+            기수 선택, 신청서, 첫 달 결제가 한 화면에서 이어집니다.
             작성에는 3~5분 정도 걸립니다.
           </p>
-          <button class="btn btn--primary" type="button" id="formOpen">등록 신청하기</button>
-          <noscript>
-            <p class="form-launcher__desc">
-              <a class="td-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeOPVCgQhEqM9wEV6-THbeQvgtaMIqRTyVVUGshBLxMXCO36Q/viewform" target="_blank" rel="noopener noreferrer">새 창에서 신청서 열기</a>
-            </p>
-          </noscript>
+          <a class="btn btn--primary" href="https://book.bodynox.com/academy">등록 신청하기</a>
         </div>
-
-        <!-- 신청서 열린 상태 -->
-        <div class="form-launcher__panel" id="formPanel" hidden>
-          <div class="form-launcher__bar">
-            <span class="form-launcher__bar-title">참가신청서 작성</span>
-            <button class="form-launcher__close" type="button" id="formClose">
-              닫기<span aria-hidden="true">×</span>
-            </button>
-          </div>
-          <div class="form-embed" id="formEmbed"></div>
-        </div>
-
-        <!-- 제출 완료 상태 -->
-        <div class="form-done" id="formDone" hidden>
-          <span class="form-done__icon" aria-hidden="true">✓</span>
-          <h3 class="form-done__title">신청서가 접수되었습니다</h3>
-          <p class="form-done__desc">
-            이어서 아래 버튼으로 <strong>첫 달 교육비</strong>를 결제해 주세요.
-            결제가 확인되면 1영업일 내에 담당자가 연락드립니다.
-          </p>
-          <div class="form-done__actions">
-            <a class="btn btn--primary" href="#payment">결제 단계로 이동</a>
-            <button class="btn btn--ghost" type="button" id="formAgain">신청서 다시 작성</button>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="cta-inline cta-inline--pay reveal">
-        <p class="cta-inline__text">
-          신청서 제출 후 결제 단계에서 <strong>신청하신 기수</strong>를 선택해 결제해 주세요.
-          <strong>월 789,000원 중 첫 달(1개월차) 금액입니다.</strong>
-        </p>
-        <a class="btn btn--primary" href="#payment">결제 단계로 이동</a>
       </div>
 
       <p class="table-note reveal">
@@ -239,7 +198,7 @@
         <p class="eyebrow">STEP 02</p>
         <h2 class="section__title">결제</h2>
         <p class="section__desc">
-          신청서 제출 후 <strong>신청하신 기수</strong>를 선택해 결제를 진행해 주세요.
+          온라인 신청 페이지에서 신청서를 보내면 결제 화면으로 바로 이어집니다.
           이 결제는 <strong>첫 달(1개월차) 교육비</strong>이며, 총액이 아닙니다.
         </p>
       </div>
@@ -254,24 +213,24 @@
         <div class="price__body reveal">
           <h3 class="price__title">결제 전 확인해 주세요</h3>
           <ul class="checklist checklist--light">
-            <li>이 결제는 <strong>1개월차 교육비</strong>이며, 결제 시 등록이 완료됩니다.</li>
-            <li>2개월차부터는 <strong>매월 결제 링크를 보내드립니다.</strong> 자동 결제가 아닙니다.</li>
-            <li>월별 등록 방식으로, 2개월차부터 매월 789,000원의 <strong>결제 링크를 안내드립니다.</strong> 정상적으로 6개월을 이수하는 경우 총 교육비는 <strong>4,734,000원</strong>입니다.</li>
+            <li>이 결제는 <strong>1개월차 교육비</strong>입니다. 결제하면 신청이 접수되고, <strong>아카데미가 확인하면 등록이 확정</strong>됩니다. 승인되지 않으면 결제한 금액을 모두 환불합니다.</li>
+            <li>2개월차부터는 <strong>개강일을 기준으로 30일마다</strong> 결제합니다. 개강 뒤에 등록하면 첫 결제일이 기준이며, 결제일 7일 전부터 낼 수 있습니다. 자동 결제가 아닙니다.</li>
+            <li>매월 결제는 신청 때 만들어지는 <strong>나만의 신청 링크</strong>에서 합니다. 링크를 꼭 저장해 두세요. 정상적으로 6개월을 이수하는 경우 총 교육비는 <strong>4,734,000원</strong>입니다.</li>
             <li><strong>6개월은 의무 약정이 아닙니다.</strong> 다음 교육월 결제일 10일 전까지 알려주시면 중단되고, 이후 교육비는 청구되지 않습니다.</li>
             <li>이미 결제한 당월분은 진행 정도에 따라 환급됩니다. 자세한 기준은 아래 <a class="td-link" href="#tuition">환급 기준</a>을 확인해 주세요.</li>
             <li>교재 · 자격시험 2회 · 자격증 2종 · 그룹수업 20회 · 마스터 1:1 5회가 포함된 금액입니다.</li>
           </ul>
 
-          <h4 class="paypick__head">신청하신 기수를 선택해 주세요</h4>
+          <h4 class="paypick__head">신청할 기수</h4>
           <div class="paypick">
-            <a class="paypick__item" href="https://buy.tosspayments.com/products/IGBnLL5poY" target="_blank" rel="noopener noreferrer">
+            <a class="paypick__item" href="https://book.bodynox.com/academy">
               <span class="paypick__no">79기 주말반</span>
               <span class="paypick__meta">2027.02.13 개강 &middot; 바디녹스 서울역</span>
-              <span class="paypick__go">첫 달 교육비 결제하기<span aria-hidden="true">→</span></span>
+              <span class="paypick__go">신청하고 결제하기<span aria-hidden="true">→</span></span>
             </a>
           </div>
           <p class="price__caption">
-            첫 달 교육비는 789,000원입니다. 결제창은 새 창에서 열립니다.
+            첫 달 교육비는 789,000원입니다. 신청서를 보내면 결제 화면으로 이어집니다.
           </p>
         </div>
       </div>
@@ -406,7 +365,8 @@
 
       <h3 class="table-title reveal">계산 예시</h3>
       <p class="table-note table-note--lead reveal">
-        10월 15일에 첫 결제, 30일 뒤인 11월 14일에 2개월차가 결제되는 경우를 가정했습니다.
+        10월 15일에 개강하고, 30일 뒤인 11월 14일에 2개월차가 결제되는 경우를 가정했습니다.
+        기수마다 일정이 달라, 실제 환급액은 중단 시점까지 진행된 교육일 수로 계산합니다.
       </p>
 
       <h4 class="ex__title reveal">예시 1 &middot; 1개월차에 중단</h4>
@@ -528,7 +488,7 @@
           <h3 class="career__aside-title">확정 안내에 포함되는 내용</h3>
           <ul class="requirements">
             <li><strong>기수 확정</strong><span>신청하신 기수의 확정 여부와 개강일을 안내합니다.</span></li>
-            <li><strong>온라인 해부학 강좌</strong><span>바디녹스 앱에서 해부학 강좌를 무료로 수강하는 방법을 보내드립니다. 모듈별 온라인 강좌는 앱에서 별도 결제입니다.</span></li>
+            <li><strong>온라인 해부학 강좌</strong><span>바디녹스 아카데미 앱에서 해부학 강좌를 무료로 수강하는 방법을 보내드립니다. 모듈별 온라인 강좌는 별도 결제입니다.</span></li>
             <li><strong>준비물 안내</strong><span>교재 수령 방법과 첫 수업 준비 사항을 알려드립니다.</span></li>
             <li><strong>담당자 연락처</strong><span>교육 기간 내내 문의할 수 있는 담당자를 배정합니다.</span></li>
           </ul>
@@ -595,6 +555,6 @@
 
 <a class="float-cta" href="#form" aria-label="신청서 작성하기">신청서 작성</a>
 
-<script src="./assets/js/main.js?v=103" defer></script>
+<script src="./assets/js/main.js?v=104" defer></script>
 </body>
 </html>

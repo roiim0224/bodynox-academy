@@ -136,29 +136,13 @@
         break;
 
       case 'form_open':
-        window.fbq('track', 'Lead', { content_name: '신청서 열기' });
-        break;
-
-      case 'form_submit':
-        /* 추정값입니다(main.js 의 finish()). 구글폼이 다른 도메인이라 제출을 직접 읽을 수
-           없어 iframe 의 두 번째 load 를 제출로 봅니다.
-           구글폼 실제 응답 수와 대조하기 전에는 광고 최적화 기준으로 삼지 마세요. */
-        window.fbq('track', 'CompleteRegistration', { content_name: '참가신청서' });
+        window.fbq('track', 'Lead', { content_name: '온라인 신청 페이지로 이동' });
         break;
 
       case 'contact_click':
         window.fbq('track', 'Contact', { content_category: p.channel || '' });
         break;
 
-      case 'payment_click':
-        /* 결제 '시작' 입니다. 토스에서 완료 신호가 돌아오지 않아
-           Purchase 는 보내지 않습니다. 보내면 결제하지 않은 클릭까지 매출로 잡힙니다. */
-        window.fbq('track', 'InitiateCheckout', {
-          value: 789000,
-          currency: 'KRW',
-          content_name: p.intake || ''
-        });
-        break;
     }
   }
 
@@ -202,13 +186,13 @@
     var a = e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
 
-    /* ---------- 토스 결제 버튼 클릭 ---------- */
-    if (a.href.indexOf('buy.tosspayments.com') !== -1) {
-      /* 어느 기수 카드에서 눌렀는지 — .paypick__no 텍스트를 쓴다 */
-      var label = a.querySelector('.paypick__no');
-      window.bpmTrack('payment_click', {
-        intake: label ? label.textContent.trim() : '(미상)',
-        link_url: a.href,
+    /* ---------- 온라인 신청 페이지로 이동 ----------
+       신청서와 결제는 book.bodynox.com 에서 이뤄지고, 그쪽에는 개인 링크 보호를 위해
+       측정 도구를 넣지 않습니다. 그래서 여기서 잴 수 있는 마지막 단계는 이 클릭입니다. */
+    if (a.hostname === 'book.bodynox.com') {
+      window.bpmTrack('form_open', {
+        method: '온라인 신청 페이지',
+        spot: spotOf(a),
         page_path: location.pathname
       });
       return;

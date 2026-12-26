@@ -112,26 +112,23 @@ GA4                G-C2H8VEPDVC        (assets/js/analytics.js)
 메타 비즈니스 ②      바디녹스 bodynox 396871874183517 · 광고계정 877197163504179
 구글 서치콘솔        소유확인 파일 google505bdee7b06aae57.html
 네이버 서치어드바이저  index.html 의 naver-site-verification 메타
-토스 결제 79기       buy.tosspayments.com/products/IGBnLL5poY
+온라인 신청 · 결제   book.bodynox.com/academy (79기부터, 신청서와 첫 달 결제가 한 화면)
+토스 결제 79기(예전)  buy.tosspayments.com/products/IGBnLL5poY
 토스 결제 81기       buy.tosspayments.com/products/JbBoNVKo18
 카카오톡 (국내)      pf.kakao.com/_xexjbUT/chat
 LINE (방콕)         lin.ee/ONPqSSP
 인스타그램           instagram.com/bpm.bodynox  (전 페이지 공통, 센터별 계정 쓰지 않음)
 ```
 
-맞춤 이벤트 5개가 심겨 있다. 전부 `analytics.js` 의 `bpmTrack()` 을 거친다.
+맞춤 이벤트 3개가 심겨 있다. 전부 `analytics.js` 의 `bpmTrack()` 을 거친다.
 
 | 이벤트 | 시점 | 주요 매개변수 | 메타 표준 이벤트 |
 |---|---|---|---|
 | `apply_click` | 다른 페이지 → `apply.html` 링크 클릭 | `spot` 버튼 위치 · `label` | `ViewContent` |
-| `form_open` | 신청서 열기 | `method` (현재 `임베드` 뿐) | `Lead` |
-| `form_submit` | 신청서 제출(추정) | `sec` 체류초 · `loads` iframe 로드수 | `CompleteRegistration` |
-| `payment_click` | 토스 결제 링크 클릭 | `intake` 기수 | `InitiateCheckout` (789,000 KRW) |
+| `form_open` | 온라인 신청 페이지로 이동 | `method` · `spot` 버튼 위치 | `Lead` |
 | `contact_click` | 상담 채널 클릭 | `channel` 카카오톡 / LINE / 전화 / 인스타그램 | `Contact` |
 
-**`payment_click` 을 `Purchase` 로 보내지 않는다.** 토스에서 완료 신호가 돌아오지
-않아 결제하지 않은 클릭까지 매출로 잡힌다. 메타 안에서 ROAS 는 측정할 수 없고
-실제 매출은 토스 정산 내역으로 따로 계산해야 한다.
+**신청 버튼 클릭을 `Purchase` 로 보내지 않는다.** 결제하지 않은 클릭까지 매출로 잡힌다.
 
 자동 고급 매칭은 꺼 두었다. 켜려면 `privacy.html` 제7조의 이전 항목을 먼저 고친다.
 **건강 정보(체형 · 통증 · 질환)는 어떤 경우에도 메타로 보내지 않는다.** 약관 위반이다.
@@ -144,14 +141,9 @@ GA4 · 네이버 · 메타 스크립트를 아예 받지 않는다. 전에는 �
 `sessionStorage` 에 남아 쿼리 없이 페이지를 옮겨 다녀도 유지되며, 탭을 닫으면 풀린다.
 메타 `Test Events` 확인은 이 방법으로 한다. 로컬에서 열면 콘솔에 전송 여부가 한 줄 찍힌다.
 
-**`form_submit` 은 추정값이다.** 구글폼이 다른 도메인이라 제출을 읽을 수 없어,
-iframe 의 두 번째 load 를 제출로 본다(`main.js` 의 `finish()`). `sec` 이 지나치게
-짧거나 `loads` 가 3 이상이면 오탐일 수 있다. **구글폼 실제 응답 수와 대조해야
-이 숫자를 신뢰할 수 있다.**
-
-신청 경로는 임베드 하나뿐이다. `apply.html` 의 '새 창에서 신청서 열기' 링크는
-`<noscript>` 안에 있어 JS 가 켜진 브라우저에는 DOM 에 존재하지 않는다.
-새 창 링크를 본문으로 꺼내면 그 경로의 제출은 측정할 수 없게 되니 주의한다.
+**신청서 제출과 결제는 여기서 측정하지 않는다.** 신청 페이지(book.bodynox.com)는 신청 뒤 주소가
+곧 개인 링크라 측정 도구를 넣지 않는다. 신청 · 결제 수는 아카데미 관리자 웹에서 센다.
+`form_submit` · `payment_click` 은 79기 온라인 신청을 열면서 없앴다.
 
 ---
 
